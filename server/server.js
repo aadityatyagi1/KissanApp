@@ -5,15 +5,21 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 
+const authRouter=require("./routers/authRouters")
+
 const app = express();
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL ,credentials:true}));
 app.use(express.json());
 app.use(morgan("dev"));
 
-app.get("/api/health", (req, res) =>
-  res.json({ success: true, message: "KisanConnect API running" })
-);
+// app.get("/api/health", (req, res) =>
+//   res.json({ success: true, message: "KisanConnect API running" })
+// );
+
+
+// Auth Router
+app.use("/api/auth", authRouter);
 
 // central error handler
 app.use((err, req, res, next) => {
