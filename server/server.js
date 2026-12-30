@@ -8,7 +8,8 @@ const path = require("path");
 
 const authRouter = require("./routers/authRouters");
 const userRouter = require("./routers/userRouter");
-const fielsRouter=require("./routers/fieldRouter")
+const fielsRouter=require("./routers/fieldRouter");
+const financeCrudRouter=require("./routers/financeCrudRoutes");
 
 const app = express();
 app.use(helmet());
@@ -25,6 +26,7 @@ app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter);
 app.use("/api/fields",fielsRouter)
+app.use("/api", financeCrudRouter);    // /crops /expenses /income /household
 
 // central error handler
 app.use((err, req, res, next) => {
