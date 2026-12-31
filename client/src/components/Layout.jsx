@@ -10,6 +10,9 @@ const links = [
   { to: "/expenses", label: "Expenses", icon: Receipt },
   { to: "/income", label: "Income", icon: IndianRupee },
   { to: "/profile", label: "Profile", icon: User },
+  
+  
+  
 ];
 
 export default function Layout() {

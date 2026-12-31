@@ -6,6 +6,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Fields from "./pages/Fields";
+import Crops from "./pages/Crops";
+import Expenses from "./pages/Expenses";
+import Income from "./pages/Income";
+import Household from "./pages/Household";
 
 const Soon = ({ name }) => <p className="text-gray-500">{name} page coming soon</p>;
 
@@ -20,9 +24,10 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/dashboard" element={<Soon name="Dashboard" />} />
               <Route path="/fields" element={<Fields />} />
-              <Route path="/crops" element={<Soon name="Crops" />} />
-              <Route path="/expenses" element={<Soon name="Expenses" />} />
-              <Route path="/income" element={<Soon name="Income" />} />
+              <Route path="/crops" element={<Crops />} />
+             <Route path="/expenses" element={<Expenses />} />
+              <Route path="/income" element={<Income />} />
+              <Route path="/household" element={<Household />} />.
               <Route path="/profile" element={<Profile />} />
             </Route>
           </Route>
